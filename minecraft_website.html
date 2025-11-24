@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minecraft Server — Welcome</title>
+  <meta name="description" content="Community Minecraft server — join, download maps, view rules and stats." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#8dd3ff;
+      --muted:#98a0b3;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#07101b 0%, #071826 50%, #061220 100%);color:#e6eef8}
+    .container{max-width:1100px;margin:36px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:56px;height:56px;border-radius:10px;background:linear-gradient(45deg,#1b8cff,#7ee7a6);display:flex;align-items:center;justify-content:center;font-weight:800;color:#04202a;font-size:20px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    h1{font-size:20px;margin:0}
+    .nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--glass);padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+
+    main{margin-top:22px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .hero-left h2{margin:0 0 8px 0;font-size:28px}
+    .muted{color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:12px;margin-top:16px}
+    .primary{background:linear-gradient(90deg,#1fb6ff,#6ef1b0);color:#04202a;padding:12px 16px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;cursor:pointer}
+
+    /* Server box */
+    .server-box{display:flex;flex-direction:column;gap:12px}
+    .server-ip{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .ip{background:rgba(255,255,255,0.03);padding:10px;border-radius:8px;font-family:monospace}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    .feature{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));}
+    .feature h4{margin:0 0 6px 0}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+    .thumb{height:80px;border-radius:8px;background:linear-gradient(180deg,#12202b,#0b1a23);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.02);font-weight:700}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:480px){
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">MC</div>
+        <div>
+          <h1>Play Pixal Community</h1>
+          <div class="muted">Survival • Creative • Minigames</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="btn">Home</button>
+        <button class="btn">Rules</button>
+        <button class="btn">Apply</button>
+        <button class="btn">Discord</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card hero-left">
+          <h2>Join our Minecraft server — build, explore, and play with friends</h2>
+          <p class="muted">Community-run server with daily events, friendly staff, and custom maps. We support Java & Bedrock cross-play (see instructions).</p>
+
+          <div class="actions">
+            <button class="primary" onclick="copyIP()">Copy Server IP</button>
+            <a class="ghost" href="https://www.minecraft.net/en-us/download">Get Minecraft</a>
+          </div>
+
+          <div class="grid">
+            <div class="feature">
+              <h4>Weekly Events</h4>
+              <p class="muted">Build contests, PvP tournaments, and treasure hunts with prizes.</p>
+            </div>
+            <div class="feature">
+              <h4>Custom Maps</h4>
+              <p class="muted">Hand-crafted adventure maps and mini-games to keep things fresh.</p>
+            </div>
+            <div class="feature">
+              <h4>Friendly Staff</h4>
+              <p class="muted">Moderators active daily to help and keep the server safe.</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:16px">About the server</h3>
+          <p class="muted">This page is a simple, single-file starter website you can host on GitHub Pages or any static host. Replace the IP and details below with your server's info.</p>
+        </div>
+
+        <aside class="card server-box">
+          <div>
+            <strong>Server Status</strong>
+            <div class="muted">(static demo - replace with dynamic status if you have an API)</div>
+          </div>
+
+          <div class="server-ip">
+            <div class="ip" id="serverIP">play_pixal.aternos.me:58252</div>
+            <button class="btn" onclick="copyIP()">Copy</button>
+          </div>
+
+          <div style="display:flex;gap:10px">
+            <div class="card" style="flex:1;padding:12px;text-align:center">
+              <div style="font-size:20px;font-weight:700">42</div>
+              <div class="muted">Players</div>
+            </div>
+            <div class="card" style="flex:1;padding:12px;text-align:center">
+              <div style="font-size:20px;font-weight:700">1.20.1</div>
+              <div class="muted">Version</div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px">
+            <strong>Quick commands</strong>
+            <div class="muted" style="font-size:13px;margin-top:6px">/warp spawn • /home • /tpa • /msg • /lobby</div>
+          </div>
+
+          <div style="margin-top:10px;text-align:center">
+            <button class="primary" onclick="joinGuide()">How to join</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong>Server Rules</strong>
+            <ol class="muted" style="padding-left:18px;margin:6px 0 0 0;font-size:13px">
+              <li>No griefing or stealing</li>
+              <li>No hate speech or bullying</li>
+              <li>Respect staff decisions</li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px 0">Gallery & Maps</h3>
+        <div class="gallery">
+          <div class="thumb">Spawn</div>
+          <div class="thumb">Skylands</div>
+          <div class="thumb">PvP Arena</div>
+          <div class="thumb">Mansion</div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <h3 style="margin:0 0 8px 0">Server commands & tips</h3>
+        <div class="muted" style="font-size:14px">
+          <strong>Java players:</strong> Use the server address <span id="ipInline">play_pixal.aternos.me:58252</span> in Multiplayer &gt; Add Server.<br>
+          <strong>Bedrock players:</strong> Add the server as an "External" server using the correct port.
+        </div>
+
+        <pre style="background:rgba(0,0,0,0.25);padding:10px;border-radius:8px;margin-top:10px;overflow:auto;font-size:13px">/home - teleport to your home
+/warp spawn - teleport to spawn
+/msg &lt;player&gt; &lt;text&gt; - send private message
+/report &lt;player&gt; &lt;reason&gt; - report rule breakers</pre>
+      </section>
+
+      <section class="card" style="margin-top:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0">Staff & Contact</h3>
+          <p class="muted">Need help? Contact an online staff member or join our Discord and post in #support.</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <a class="btn" href="#">Apply as Staff</a>
+          <a class="primary" href="https://discord.gg/c7Z3mHnu">Join Discord</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Made with ❤️ for the Minecraft community — replace content with your server details. Hosted on static site hosts like GitHub Pages or Netlify.
+    </footer>
+  </div>
+
+  <script>
+    function copyIP(){
+      const ip = document.getElementById('serverIP').innerText;
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(ip).then(()=>{
+          alert('Server IP copied: ' + ip);
+        }).catch(()=>{alert('Could not copy automatically; select and copy: ' + ip)});
+      } else {
+        alert('Select and copy: ' + ip);
+      }
+    }
+    function joinGuide(){
+      alert('To join: open Minecraft -> Multiplayer -> Add Server -> enter the server address shown on the page. For Bedrock, use the External/Direct Connect option.');
+    }
+  </script>
+</body>
+</html>
